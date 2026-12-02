@@ -39,7 +39,7 @@ class SpaceMission(BaseModel):
         has_leader = any(member.rank in (Rank.commander, Rank.captain)
                          for member in self.crew)
         if not has_leader:
-            raise ValueError("Mission must have at least"
+            raise ValueError("Mission must have at least "
                              "one Commander or Captain")
 
         if self.duration_days > 365:
@@ -47,7 +47,7 @@ class SpaceMission(BaseModel):
                                     if member.years_experience >= 5)
             required_experience = len(self.crew) / 2
             if amount_experience < required_experience:
-                raise ValueError("Long missions (> 365 days) need 50%"
+                raise ValueError("Long missions (> 365 days) need 50% "
                                  "experienced crew (5+ years)")
 
         if not all(member.is_active for member in self.crew):
@@ -89,11 +89,11 @@ def main() -> None:
         print(f"Crew size: {len(mission.crew)}")
         print("Crew members:")
         for member in mission.crew:
-            print(f"- {member.name} ({member.rank.value})"
+            print(f"- {member.name} ({member.rank.value}) "
                   f"- {member.specialization}")
 
     except ValidationError as e:
-        print(f"Unexpected error: {e.errors()[0]["msg"]}")
+        print(f"Unexpected error: {e.errors()[0]['msg']}")
 
     print()
     print("=========================================")
@@ -113,7 +113,7 @@ def main() -> None:
                 ]
         )
     except ValidationError as e:
-        print(f"{e.errors()[0]["msg"].removeprefix("Value error, ")}")
+        print(f"{e.errors()[0]['msg'].removeprefix("Value error, ")}")
 
 
 if __name__ == "__main__":

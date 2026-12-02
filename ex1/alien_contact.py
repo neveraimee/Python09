@@ -82,7 +82,7 @@ def main():
                 message_received="Greetings from Zeta Reticuli"
             )
     except ValidationError as e:
-        print(f"{e.errors()[0]["msg"].removeprefix("Value error, ")}")
+        print(f"{e.errors()[0]['msg'].removeprefix("Value error, ")}")
 
 
 if __name__ == "__main__":
