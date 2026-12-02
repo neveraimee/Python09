@@ -31,17 +31,17 @@ class AlienContact(BaseModel):
 
         if self.contact_type == ContactType.telepathic \
                 and self.witness_count < 3:
-            raise ValueError("Telepathic contact requires"
+            raise ValueError("Telepathic contact requires "
                              "at least 3 witnesses")
 
         if self.signal_strength > 7.0 and not self.message_received:
-            raise ValueError("Strong signals (>7.0) must include"
+            raise ValueError("Strong signals (>7.0) must include "
                              "a received mesaage")
 
         return self
 
 
-def main():
+def main() -> None:
     print("Alien Contact Log Validation")
     print("======================================")
     try:
@@ -70,6 +70,7 @@ def main():
 
     print()
     print("======================================")
+    print("Expected validation error:")
     try:
         contact = AlienContact(
                 contact_id="AC_2024_001",
@@ -82,7 +83,7 @@ def main():
                 message_received="Greetings from Zeta Reticuli"
             )
     except ValidationError as e:
-        print(f"{e.errors()[0]['msg'].removeprefix("Value error, ")}")
+        print(f"{e.errors()[0]["msg"].removeprefix("Value error, ")}")
 
 
 if __name__ == "__main__":
