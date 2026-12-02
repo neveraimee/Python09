@@ -36,7 +36,7 @@ class AlienContact(BaseModel):
 
         if self.signal_strength > 7.0 and not self.message_received:
             raise ValueError("Strong signals (>7.0) must include "
-                             "a received mesaage")
+                             "a received message")
 
         return self
 
@@ -83,7 +83,7 @@ def main() -> None:
                 message_received="Greetings from Zeta Reticuli"
             )
     except ValidationError as e:
-        print(f"{e.errors()[0]["msg"].removeprefix("Value error, ")}")
+        print(e.errors()[0]["msg"].removeprefix("Value error, "))
 
 
 if __name__ == "__main__":
